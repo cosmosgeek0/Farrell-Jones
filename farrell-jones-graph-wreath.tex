@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite periodic completions and Farrell--Jones permanence for graph products of pairs},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\VC}{\mathcal{VCyc}}
+\newcommand{\GP}[1]{P_{#1}}
+\title{Finite periodic completions and Farrell--Jones permanence for graph products of pairs}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 (revised)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a vertex-stabilizer criterion for the algebraic $K$- and $L$-theoretic Farrell--Jones conjectures with additive-category coefficients and finite wreath products. For graph products of pairs $(A_v,H_v)$, with arbitrary $H_v\leq A_v$, acted on by a group $Q$ through transport of the pairs, the semidirect product satisfies the conjectures if and only if $Q$ and the vertex stabilizer semidirect products do. For infinite graphs we use the restricted graph product of pairs. Finite periodic completions of partial cyclic graph actions preserve induced finite subgraphs and allow the application of a vertex-injective HNN criterion. In particular, ordinary graph-wreath products and restricted permutational wreath products are covered. A free-kernel decomposition also removes the additional pair hypotheses in the graph-product-of-pairs combination criterion of Gkeneralis--Prassidis and extends the permanence argument to actions transporting vertex groups only up to conjugacy when the graph admits an invariant finite proper coloring. These are class-specific results, not a solution of the general conjecture.
+\end{abstract}
+
+\section{Statement and known inputs}
+Let $\C$ be the class of discrete groups satisfying both the algebraic $K$- and ultimate lower $L$-theoretic Farrell--Jones conjectures with coefficients in additive categories and with finite wreath products. More precisely, for every finite group $F$, the group $H=G\wr F$ must satisfy the assembly isomorphisms
+\begin{align*}
+ H_n^H(E_{\VC}H;\mathbf K_{\mathcal A}) &\longrightarrow K_n(\mathcal A\rtimes H),\\
+ H_n^H(E_{\VC}H;\mathbf L_{\mathcal A}^{\langle-\infty\rangle}) &\longrightarrow L_n^{\langle-\infty\rangle}(\mathcal A\rtimes H)
+\end{align*}
+for all integer degrees and all appropriate additive $H$-categories (with compatible involution in $L$-theory). Here $\VC$ consists of the finite and infinite virtually cyclic subgroups. This is the $K$- and $L$-theoretic version used in \cite{GR,BKW}, not an assertion about all higher-category variants. Taking $F=1$ and constant ring coefficients recovers the two ring-coefficient conjectures of \href{https://mathdb.com/p/315862/farrell-jones-conjecture-in-algebraic-k-and-l-theory}{MathDB \#315862}; see also the survey \cite{Lueck}. We do not replace the virtually cyclic family by the finite family.
+
+For a simple graph $\Gamma=(V,E)$ let $H_v\leq A_v$ be group pairs. Define the restricted graph product of pairs $P=P_V$ by the presentation
+\begin{equation}\label{pairpres}
+\left(\mathop{\ast}_{v\in V} A_v\right)\Big/
+\left\langle\!\left\langle
+ [A_v,A_w]\ (\{v,w\}\in E),\quad
+ [H_v,A_w]\ (v\ne w)
+\right\rangle\!\right\rangle.
+\end{equation}
+The notation $[X,Y]$ in a presentation imposes all commutators of elements of $X$ and $Y$ as relations. For finite $V$, this is exactly the graph product of pairs in \cite[Definition~3.4]{GP}: the clique-indexed colimit has local groups $\prod_{v\in J} A_v\times\prod_{v\notin J} H_v$. To verify the equivalence, the inclusions of the singleton local groups into the colimit identify every $A_v$ and impose precisely the cross-coordinate relations in \eqref{pairpres}, using two-vertex cliques for the edge relations. Conversely those relations allow every local group to map compatibly to \eqref{pairpres}. The two universal maps are inverse on the generating vertex groups. For arbitrary $V$ our definition uses only finite-support words; we make no claim for a construction with unrestricted products of the $H_v$. When all $H_v=1$ this is the ordinary graph product.
+
+For $W\subseteq V$ denote the product of pairs over the induced subgraph by $P_W$. The inclusion extends to a homomorphism $P_W\to P$ and killing every vertex group outside $W$ gives a retraction $r_W:P\to P_W$, since every displayed relation either survives in $W$ or becomes trivial. Thus we identify $P_W$ with its image. In particular each $A_v$ is embedded. The kernel of $r_W$ is exactly the normal closure of the $A_v$ for $v\notin W$, as follows from the quotient presentation.
+
+Suppose $Q$ acts on $\Gamma$ by graph automorphisms and on $P$ by automorphisms $\alpha_q$ with $\alpha_q(A_v)=A_{qv}$ and $\alpha_q(H_v)=H_{qv}$. Equivalently the action consists of compatible isomorphisms of pairs satisfying the action law, which extend by \eqref{pairpres}. Put $Q_v=\{q\in Q:qv=v\}$, acting on $A_v$ by restriction.
+
+\begin{theorem}[Vertex-stabilizer criterion]\label{main}
+Under these assumptions,
+\[
+ P\rtimes Q\in\C\quad\Longleftrightarrow\quad
+ Q\in\C\quad\text{and}\quad A_v\rtimes Q_v\in\C\ \text{for all }v\in V.
+\]
+The graph and the groups may have arbitrary cardinalities.
+\end{theorem}
+
+We use the following established properties of $\C$ (see \cite[Proposition~1.1]{GR}, \cite[Propositions~2.17 and 2.22]{Wegner}, and \cite[Theorem~1.1]{BKW}). The class contains the trivial group and $\Z$, is closed under subgroups, finite-index overgroups, finite direct products, ordinary graph products, and directed colimits with arbitrary structure maps. For a homomorphism $p:G\to H$, if $H$, $\ker p$, and $p^{-1}(D)$ for every infinite cyclic $D\leq H$ belong to $\C$, then $G$ belongs to $\C$. This is \cite[Theorem~1.1(4)]{BKW}, stated for arbitrary homomorphisms. In particular, a finite subgroup has preimage containing the kernel at finite index, and an infinite virtually cyclic subgroup has an infinite cyclic subgroup at finite index, whose preimage has the same finite index in its preimage when the homomorphism is onto (at most that index otherwise). The closure statements concern $\C$ itself, not just a fixed-ring version of assembly. We also use the theorem that fundamental groups of graphs of abelian groups lie in $\C$ \cite{GMR}; no finite graph hypothesis is required (alternatively, pass to the directed union of finite connected subgraphs).
+
+\begin{lemma}[Vertex-injective maps]\label{tree}
+Let $G$ be the fundamental group of a graph of groups. If $p:G\to H$ is injective on every vertex group and $H\in\C$, then $G\in\C$.
+\end{lemma}
+\begin{proof}
+The Bass--Serre tree of $G$ (see \cite{Serre}) has vertex stabilizers conjugate to the vertex groups. The kernel of $p$ acts freely on this tree and hence is free. Every free group belongs to $\C$ by the hyperbolic case and directed colimits. For every infinite cyclic subgroup $D\leq H$, the action of $p^{-1}(D)$ on the same tree has cyclic vertex stabilizers, since $p$ is injective on every conjugate of every vertex group. By Bass--Serre theory, $p^{-1}(D)$ is itself the fundamental group of a graph of cyclic groups. This group lies in $\C$ by \cite{GMR}. Apply the homomorphism criterion. This also recovers the HNN case of \cite[Proposition~2.2]{BKW}. An alternative is to apply the free-by-cyclic theorem of \cite{BKW} directly to the preimages of infinite cyclic subgroups of the image of $p$.
+\end{proof}
+
+\section{Free kernels and finite graph products of pairs}
+\begin{lemma}[Free-kernel inheritance]\label{freekernel}
+If $p:G\to T$ is a homomorphism with free kernel and $T\in\C$, then $G\in\C$.
+\end{lemma}
+\begin{proof}
+Replace $T$ by the image of $p$, which is in $\C$. Free groups belong to $\C$. Each infinite cyclic preimage is an extension of the free kernel $F$ by $\Z$, hence splits and is a free-by-cyclic group. Such groups lie in $\C$ by \cite[Theorem~2.5]{BKW} and its finite-rank input. To cover arbitrary rank, for each finite subset of $F$ take the subgroup generated by all its translates under all integer powers of the cyclic automorphism. This is a countably generated invariant free subgroup by Nielsen--Schreier. These subgroups form a directed family exhausting $F$ (or take the finite unions of the original finite subsets); their mapping tori exhaust the given mapping torus. Apply directed-colimit permanence. The homomorphism criterion now gives the result.
+\end{proof}
+
+We record a decomposition that also works for infinite independent vertex sets. Write $D_I=\bigoplus_{v\in I}A_v$ for the restricted direct product, and $J_I=\bigoplus_{v\in I}H_v\leq D_I$. The coordinate homomorphism $d_I:P\to D_I$ is the product of the retractions onto the individual groups, with finite-support image.
+
+\begin{lemma}[Independent-set deletion]\label{delete}
+Let $I\subseteq V$ be an independent set (no two distinct vertices of $I$ are adjacent), and put $U=V\setminus I$. Then
+\[
+ f=(r_U,d_I):P\longrightarrow P_U\times D_I
+\]
+is surjective and has free kernel. No finiteness assumptions on $I,U$ or on the pairs are required.
+\end{lemma}
+\begin{proof}
+For each $v\in I$ define the subgroup $R_v\leq P_U$ generated by the $A_w$ for $w\in U$ adjacent to $v$ and by the $H_w$ for all other $w\in U$. Consider the star-shaped graph of groups with central group $B=P_U\times J_I$, one leaf group $B_v=R_v\times A_v\times J_{I\setminus\{v\}}$ for each $v\in I$, and edge group $E_v=R_v\times J_I$. The edge maps are the natural inclusions into $B$ and, using $J_I=H_v\times J_{I\setminus\{v\}}$, into $B_v$. Both are injective, with no assumption of normality of $H_v$. The case $I=\varnothing$ is the identity map and can be omitted.
+
+The fundamental group of this tree of groups is $P$. Indeed, $J_I$ commutes with $P_U$ in $P$, $A_v$ commutes with $R_v$ and $J_{I\setminus\{v\}}$, and the two images of each $E_v$ agree, so all vertex-group maps give a homomorphism to $P$. Conversely the maps of each $A_w$ into the central group for $w\in U$ or the corresponding leaf for $w\in I$ satisfy \eqref{pairpres}: relations inside $U$ hold centrally; $H_v$ commutes with every $A_w$ for $w\in U$ by the central group; each $A_v$ commutes with all appropriate neighbor groups and all $H_w$ for $w\in U$ by the leaf group; and $A_v$ commutes with $H_w$ for $w\in I\setminus\{v\}$ by the leaf group. There are no edge relations between distinct vertices of $I$. The edge identifications ensure that the maps agree on each $H_v$ and $R_v$. Thus there is a homomorphism back, inverse on all $A_w$ and on all the generating vertex groups of the star. This proves the decomposition. For $I=\{v\}$ it recovers the pair-deletion amalgam of \cite[Proposition~7.7]{GP}.
+
+On $B$, $f$ is the natural inclusion $P_U\times J_I\hookrightarrow P_U\times D_I$. On each $B_v$, $f$ is the natural inclusion $R_v\times(A_v\times J_{I\setminus\{v\}})\hookrightarrow P_U\times D_I$. These are injective, so $f$ is injective on all conjugate vertex stabilizers. The kernel acts freely on the Bass--Serre tree, hence is free. Surjectivity follows since the images of the groups at $U$ generate the first direct factor and those at $I$ generate the second. This proves the lemma.
+\end{proof}
+
+\begin{corollary}[Arbitrary pairs]\label{static}
+For arbitrary $H_v\leq A_v$, $P\in\C$ if and only if all $A_v\in\C$.
+\end{corollary}
+\begin{proof}
+Necessity is subgroup closure. For a finite graph, induct on its vertex count by applying Lemma~\ref{delete} to $I=\{v\}$ and Lemma~\ref{freekernel} to the resulting map onto $P_{V\setminus\{v\}}\times A_v$. The empty graph gives the trivial group. For an arbitrary graph, $P$ is the directed union of the $P_W$ over finite $W$, as follows from \eqref{pairpres} and their retractions. Apply colimit permanence.
+\end{proof}
+
+\begin{corollary}[All pairs are FJ-admissible]\label{fold}
+If $A,Q\in\C$, $H\leq A$ is arbitrary, and $Q$ permutes a nonempty set $S$, the semidirect product of $\ast_{H,s\in S}A$ with $Q$ by the canonical permutations of the copies belongs to $\C$.
+\end{corollary}
+\begin{proof}
+Let $K=\ast_{H,s\in S}A$ be the free product of the indicated copies with their common subgroup $H$ amalgamated by the identity. It is the fundamental group of a star with central group $H$, leaves the copies of $A$, and edges $H$. The fold map $K\to A$ is the identity on each copy, and so its kernel acts freely on the Bass--Serre tree and is free. The fold map is unchanged by the permutation action of $Q$. Thus $(k,q)\mapsto(\operatorname{fold}(k),q)$ defines a homomorphism $K\rtimes Q\to A\times Q$ with exactly that free kernel. Lemma~\ref{freekernel} proves the assertion. Taking $Q=\Z$ gives precisely the condition of \cite[Definition~7.10]{GP}; no additional pair restrictions are necessary.
+\end{proof}
+
+\begin{lemma}[Vertexwise mapping tori]\label{fixed}
+Suppose the graph is finite, $\beta$ is an automorphism of $P$ with $\beta(A_v)=A_v$ and $\beta(H_v)=H_v$ for every vertex, and $A_v\rtimes_{\beta|_{A_v}}\Z\in\C$ for every $v$. Then $P\rtimes_\beta\Z\in\C$.
+\end{lemma}
+\begin{proof}
+Induct on $|V|$. The empty graph gives $\Z$ and the one-vertex case is the hypothesis. For a vertex $v$ put $U=V\setminus\{v\}$. The retractions to $P_U$ and $A_v$ commute with the actions (the killed groups are invariant), so they induce the combined homomorphism
+\[
+ P\rtimes_\beta\Z\longrightarrow
+ (P_U\rtimes_{\beta|_{P_U}}\Z)\times(A_v\rtimes_{\beta|_{A_v}}\Z),
+ \qquad (x,k)\longmapsto ((r_U(x),k),(r_{\{v\}}(x),k)).
+\]
+Its kernel is exactly the free kernel of Lemma~\ref{delete} for $I=\{v\}$, with stable-letter exponent zero. Its target lies in $\C$ by induction and the local hypothesis. Lemma~\ref{freekernel} applies.
+\end{proof}
+
+If an automorphism of a finite graph product of pairs permutes the pairs, take a positive power fixing all vertices. The mapping torus of that power embeds via $(x,k)\mapsto (x,mk)$ for the $m$-th power, with image of index $m$ (the inverse image of $m\Z$ under the stable-letter projection). Consequently Lemma~\ref{fixed} proves membership in $\C$ provided the vertex mapping tori for that power belong to $\C$.
+
+\section{Finite periodic completion of an infinite graph action}
+Let $\sigma$ be an automorphism of a possibly infinite graph $\Gamma$, and let $\alpha$ be an automorphism of $P$ with $\alpha(A_v)=A_{\sigma v}$ coming from isomorphisms of pairs, so $\alpha(H_v)=H_{\sigma v}$. We assume
+\begin{equation}\label{cyclic-assump}
+ A_v\in\C\quad\text{for all }v,\qquad
+ A_v\rtimes_{\alpha^{d_v}|_{A_v}}\Z\in\C
+ \quad\text{if the }\sigma\text{-orbit of }v\text{ has size }d_v<\infty.
+\end{equation}
+The condition on a finite orbit is invariant under changing its representative, since transport by a power of $\alpha$ conjugates the corresponding return automorphisms. Infinite orbits have no return condition.
+
+\begin{lemma}[Periodic model]\label{periodic}
+For any finite $W\subseteq V$, there exist a finite graph $\Delta$, an automorphism $\tau$ of $\Delta$ of finite order dividing some positive integer $m$, a graph product of pairs $B$ on $\Delta$, an automorphism $\beta$ of $B$ lifting $\tau$, and a monomorphism $j:P_W\to B$, such that
+\begin{enumerate}
+\item the vertex map $\iota:W\to V(\Delta)$ is an induced graph embedding and $j$ maps each vertex pair isomorphically onto the corresponding vertex pair;
+\item $\beta(j(x))=j(\alpha(x))$ for all $x\in P_{W\cap\sigma^{-1}W}$;
+\item under \eqref{cyclic-assump}, $B\rtimes_\beta\Z\in\C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Only finitely many $\sigma$-orbits meet $W$. In each infinite such orbit choose a representative $o$ and use the integer coordinate $i$ for the vertex $\sigma^i o$. Choose $L\geq 1$ so all the coordinates appearing in $W$ on infinite orbits lie in $[-L,L]$. Let $m>4L$ be divisible by the lengths of all the finite orbits meeting $W$ (take no divisibility restriction if there are none). Keep each of those finite orbits in its entirety and replace each infinite orbit meeting $W$ by a separate copy of $\Z/m\Z$. These disjoint sets constitute the vertex set of $\Delta$. Let $\tau$ be the original cyclic permutation on the finite orbits and addition of $1$ modulo $m$ on the replacement orbits. Define $\iota$ on $W$ by retaining finite-orbit vertices and reducing the other coordinates modulo $m$. It is injective, and $\tau\iota(v)=\iota(\sigma v)$ whenever both vertices are in $W$.
+
+Define the edge set of $\Delta$ to be precisely the union of the $\tau$-orbits of the unordered pairs $\{\iota(v),\iota(w)\}$ for edges $\{v,w\}$ of the induced graph on $W$. These pairs consist of distinct vertices, and applying a permutation preserves distinctness. In particular this defines a simple graph and $\tau$ is a graph automorphism.
+
+We check that $\iota$ adds no edges on $W$. Suppose $\{\iota(c),\iota(d)\}=\tau^k\{\iota(a),\iota(b)\}$ for some $a,b,c,d\in W$ and edge $\{a,b\}$ of $\Gamma$. Order the two ends so that $\iota(c)=\tau^k\iota(a)$ and $\iota(d)=\tau^k\iota(b)$. The paired ends lie in the same original orbit. If both ends are in infinite orbits, write $i_a,i_b,i_c,i_d$ for their integer coordinates (using the fixed origin for each orbit). The differences $i_c-i_a$ and $i_d-i_b$ are congruent modulo $m$ and both lie in $[-2L,2L]$. Since $m>4L$ they are equal. With $h$ this common difference, $c=\sigma^h a$ and $d=\sigma^h b$. If exactly one end is in an infinite orbit, choose $h$ as its coordinate difference. This integer is congruent to $k$ modulo $m$; it therefore acts on the other, finite orbit in the same way as $k$, because its length divides $m$. Again $c=\sigma^h a$ and $d=\sigma^h b$. If both ends are in finite orbits take $h=k$. In all cases $\{c,d\}$ is an edge of $\Gamma$, since $\sigma$ is a graph automorphism. This proves the induced embedding assertion.
+
+On a retained finite orbit put the original pairs at its vertices and let $\beta$ act by the original restrictions of $\alpha$ along its edges of transport (from a vertex to its successor, regardless of adjacency in the graph). On a replacement cyclic orbit put a labeled copy of $(A_o,H_o)$ at each residue, and let $\beta$ transport elements unchanged from one copy to the next, including the wraparound. These pair isomorphisms, together with $\tau$, define an automorphism of the graph product of pairs $B$; the inverse uses $\tau^{-1}$ and the inverse transports. For $v=\sigma^i o$ in an infinite orbit define the map on $A_v$ to be $\alpha^{-i}:A_v\to A_o$, with target the copy at residue $i$. For a finite-orbit vertex use the identity to its retained copy. By the induced embedding and the pair identifications these maps give a monomorphism $j:P_W\to B$. Indeed, the defining relations \eqref{pairpres} on $\iota(W)$ match exactly (including the relations involving the distinguished subgroups), and the induced product of pairs is a retract of $B$ by killing all the other vertex groups. On an infinite orbit with $v,\sigma v\in W$, the required conjugation compatibility follows from $\alpha^{-(i+1)}\alpha=\alpha^{-i}$ on $A_v$. On a finite orbit it follows from the original transport. Thus the compatibility holds on all of $P_{W\cap\sigma^{-1}W}$.
+
+Finally $\beta^m$ fixes every vertex of $\Delta$. On the replacement orbits it acts trivially on the vertex groups, so the corresponding mapping tori for $\beta^m$ lie in $\C$ by product closure. On retained finite orbits it restricts to $\alpha^m|_{A_v}$, and the corresponding mapping torus is isomorphic to the subgroup generated by $A_v$ and the $(m/d_v)$-th power of the stable letter in $A_v\rtimes_{\alpha^{d_v}|_{A_v}}\Z$. It lies in $\C$ by \eqref{cyclic-assump} and subgroup closure. Lemma~\ref{fixed} applies to $B\rtimes_{\beta^m}\Z$, and finite-index permanence applies to $B\rtimes_\beta\Z$.
+\end{proof}
+
+\begin{remark}[Why only local edges are used]
+It is not valid to take the ordinary quotient graph by $\sigma^m$ without further checks: distant edges can become new edges between vertices of $W$. For example let the vertices be $\Z$, let $\sigma$ be translation by one, and join distinct integers when their distance is at least two. For $W=\{0,1\}$ and every $m\geq2$, an edge of length $m+1$ identifies to an edge between the images of $0$ and $1$ in the full periodic quotient. That quotient fails to preserve the missing edge on $W$. Lemma~\ref{periodic} instead generates only the orbits of edges actually seen in the finite window. This distinction is needed for the injectivity argument below.
+\end{remark}
+
+\section{The HNN approximants and the main theorem}
+\begin{theorem}[Cyclic actions]\label{cyclic}
+Under hypothesis \eqref{cyclic-assump}, $P\rtimes_\alpha\Z\in\C$.
+\end{theorem}
+\begin{proof}
+For every finite $W\subseteq V$ set $U_W=W\cap\sigma^{-1}W$. Construct the HNN extension
+\[
+ G_W=\langle P_W,t_W\mid t_W x t_W^{-1}=\alpha(x),\ x\in P_{U_W}\rangle.
+\]
+The two edge embeddings are the inclusion of $P_{U_W}$ into $P_W$ and the isomorphism induced by $\alpha$ onto $P_{\sigma U_W}$ followed by inclusion. Both are injective because these are induced subgraph products of pairs. Apply Lemma~\ref{periodic} to $W$. The map $j$ on $P_W$ together with $t_W\mapsto t$ defines a homomorphism $G_W\to B\rtimes_\beta\Z$ because all of the HNN relations hold there. It is injective on the vertex group $P_W$, and its target lies in $\C$. Therefore $G_W\in\C$ by Lemma~\ref{tree}.
+
+If $W\subseteq W'$, there is a natural homomorphism $G_W\to G_{W'}$ induced by the graph-product inclusion and $t_W\mapsto t_{W'}$, since $U_W\subseteq U_{W'}$. These homomorphisms need not be injective, and we do not assert they are. All finite subsets form a directed set. The colimit is $P\rtimes_\alpha\Z$: to see this, the colimit contains compatible maps from the graph-product vertex groups and one stable letter $t$. All relations in \eqref{pairpres} are imposed, since any pair of vertices lies in some finite $W$; all relations $t a t^{-1}=\alpha(a)$ for $a\in A_v$ are imposed in a finite set containing $v$ and $\sigma v$. These are exactly a presentation of $P\rtimes_\alpha\Z$. Conversely every relation in an approximant holds in the mapping torus, giving the mutually inverse maps by the universal properties. Thus directed-colimit permanence gives the result. If the vertex set is empty, the same conclusion is immediate, since the mapping torus is $\Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Necessity holds because $Q$ and each $A_v\rtimes Q_v$ are subgroups of $P\rtimes Q$. For sufficiency, the vertex-stabilizer hypotheses imply $A_v\in\C$ for all $v$. Thus $P\in\C$ by Corollary~\ref{static}. Consider the projection $P\rtimes Q\to Q$. Let $D=\langle q\rangle$ be any infinite cyclic subgroup of $Q$. Its preimage is $P\rtimes_{\alpha_q}\Z$. If the orbit of a vertex $v$ under $q$ has finite size $d$, then $q^d\in Q_v$ and $\langle q^d\rangle$ is infinite cyclic. Consequently
+\[
+ A_v\rtimes_{\alpha_{q^d}|_{A_v}}\Z\ \cong\ A_v\rtimes\langle q^d\rangle
+ \ \leq\ A_v\rtimes Q_v\ \in\C.
+\]
+This establishes precisely the finite-return condition of \eqref{cyclic-assump}; no condition is needed for infinite orbits beyond $A_v\in\C$. Theorem~\ref{cyclic} shows that every infinite cyclic preimage lies in $\C$. The projection criterion now applies, using the hypothesis $Q\in\C$ and the verified kernel condition $P\in\C$. This proves sufficiency.
+\end{proof}
+
+\section{Transport up to conjugacy with finitely many colors}
+The preceding construction assumes literal transport of the pairs. A different argument applies to conjugating actions when the graph admits a finite proper coloring permuted by the action. This includes every finite graph, using one color per vertex. It also includes infinite graphs with a suitable finite invariant partition into independent sets.
+
+\begin{theorem}[Conjugating actions]\label{conj}
+Let $P$ be the restricted graph product of pairs above. Suppose $Q$ acts on $\Gamma$ and on $P$ by automorphisms, with
+\[
+ \alpha_q(A_v)=g_{q,v}A_{qv}g_{q,v}^{-1}
+ \qquad(g_{q,v}\in P).
+\]
+Assume there is a finite partition of $V$ into independent sets permuted by $Q$. No condition on the transport of $H_v$ is needed beyond the assumption that these are actual automorphisms of $P$. The induced action $\delta$ on $D_V=\bigoplus_{v\in V}A_v$ permutes its coordinate groups by isomorphisms. If $D_V\rtimes_\delta Q\in\C$, then $P\rtimes_\alpha Q\in\C$. In particular, by Theorem~\ref{main} applied to the complete graph with trivial distinguished subgroups, it suffices that $Q\in\C$ and $A_v\rtimes_{\delta|_{Q_v}}Q_v\in\C$ for all $v$.
+\end{theorem}
+\begin{proof}
+Let $d=d_V:P\to D_V$. In $D_V$ conjugation preserves each coordinate group. Hence $d\alpha_q$ maps each $A_v$ isomorphically onto $A_{qv}$: the transport by $\alpha_q$ is an isomorphism onto the specified conjugate, and $d$ is injective on that conjugate since it is injective on $A_{qv}$. These restrictions define an automorphism $\delta_q$ of $D_V$ with $d\alpha_q=\delta_qd$. Surjectivity of $d$ gives the action law. No coherent choice of the elements $g_{q,v}$ is required.
+
+Pass to the finite-index subgroup $Q_0\leq Q$ fixing all color classes. It suffices to prove the result for $Q_0$ by finite-index permanence, since $P\rtimes Q_0$ has finite index in $P\rtimes Q$. Also $D_V\rtimes Q_0$ is a subgroup of the assumed group. We now write $Q$ for the color-fixing acting group. If $U$ is a union of color classes, the normal closure of the vertex groups outside $U$ is invariant (each is sent to a conjugate of such a vertex group, and the inverse has the same property). By the presentation this normal closure is $\ker r_U$. Consequently $\alpha$ induces an action on $P_U$, still sending each vertex group to a conjugate of the corresponding one, with conjugator given by $r_U(g_{q,v})$. Its induced action on $D_U$ agrees with the restriction of $\delta$, as is checked on each vertex group.
+
+Induct on the number of color classes. If there are none, $P=D_V=1$ and the claim is the assumed membership of $Q$. Otherwise choose one class $I$ and let $U=V\setminus I$. The $Q$-invariant coordinate factors give subgroups $D_U\rtimes Q$ and $D_I\rtimes Q$ of $D_V\rtimes Q$, so both belong to $\C$. By induction $P_U\rtimes Q$ belongs to $\C$. The map $(r_U,d_I)$ of Lemma~\ref{delete} is equivariant for the induced actions, so
+\[
+ (x,q)\longmapsto ((r_U(x),q),(d_I(x),q))
+\]
+defines a homomorphism $P\rtimes Q\to(P_U\rtimes Q)\times(D_I\rtimes Q)$. Its kernel is exactly $\ker(r_U,d_I)$ at $q=1$, hence free. The target is in $\C$, and Lemma~\ref{freekernel} finishes the induction. Finally, the complete graph version of Theorem~\ref{main} applies to the coordinate action on $D_V$, proving the local sufficient condition.
+\end{proof}
+
+\begin{corollary}[Cyclic conjugating actions]\label{conjcyclic}
+Under the graph and coloring hypotheses of Theorem~\ref{conj}, for $Q=\Z$ the sufficient condition $D_V\rtimes_\delta\Z\in\C$ is also necessary. Equivalently, one needs $A_v\in\C$ for every $v$ and the return mapping tori $A_v\rtimes_{\delta^{d_v}|_{A_v}}\Z\in\C$ for every finite vertex orbit of length $d_v$.
+\end{corollary}
+\begin{proof}
+Suppose $P\rtimes_\alpha\Z\in\C$, with stable letter $t$. Each $A_v$ is a subgroup. For a finite orbit of length $d=d_v$, choose $g\in P$ with $\alpha^d(A_v)=gA_vg^{-1}$. The element $g^{-1}t^d$ normalizes $A_v$, and its nonzero stable-letter exponent ensures that the subgroup it generates together with $A_v$ is a genuine mapping torus for $\psi=c_{g^{-1}}\alpha^d|_{A_v}$. On the coordinate $A_v$, the induced automorphism $\delta^d$ is $c_{r_{\{v\}}(g)}\psi$. The mapping tori of an automorphism and its composition with an inner automorphism are isomorphic: the stable letter for $c_h\psi$ maps to $h$ times the stable letter for $\psi$, with the identity on the base group. Thus the required return mapping torus is in $\C$ by subgroup closure and isomorphism. For the complete graph on $V$ the cyclic case of Theorem~\ref{main} gives $D_V\rtimes_\delta\Z\in\C$. The converse is Theorem~\ref{conj}. For general $Q$ we only claim sufficiency in Theorem~\ref{conj}; independent conjugator choices need not yield a splitting over each $Q_v$.
+\end{proof}
+
+For example, with finite vertex groups the return mapping tori are finite-by-cyclic and hence virtually cyclic. With solvable vertex groups the return mapping tori are solvable and hence in $\C$ by \cite{Wegner}. Thus either of these classes of vertex groups gives an unconditional cyclic-conjugating result under the coloring hypothesis. Partial conjugations that define automorphisms of ordinary graph products, and their compositions with literal vertex transports, satisfy the conjugating hypothesis whenever the required finite coloring is preserved. For finite graphs this coloring condition is automatic.
+
+\section{Consequences and limitations}
+\begin{corollary}[Graph-wreath products]\label{wreath}
+Let $A,Q\in\C$. For every action of $Q$ on any simple graph $\Gamma$, the graph-wreath product $A^\Gamma\rtimes Q$ lies in $\C$, where the vertex groups are copies of $A$, all distinguished subgroups are trivial, and $Q$ acts by the canonical permutations of copies. If $\Gamma$ is nonempty, membership of the graph-wreath product in $\C$ conversely implies $A,Q\in\C$.
+\end{corollary}
+\begin{proof}
+The vertex stabilizer acts trivially on its copy of $A$. The local group is $A\times Q_v$, in $\C$ by subgroup and product permanence. Apply Theorem~\ref{main}. The converse follows from subgroup permanence.
+\end{proof}
+
+For the complete graph on a $Q$-set $X$, the ordinary graph product is the restricted direct product $\bigoplus_X A$. Corollary~\ref{wreath} therefore includes all restricted permutational wreath products, with no restriction on stabilizers or the cardinality of $X$. The unrestricted product $\prod_X A$ is not covered. At the other extreme, an edgeless graph yields a free product of copies of $A$ with a permutation action. More generally, any graph with vertex set $\Z$ and a translation-invariant edge set gives an example of a graph-wreath product by $\Z$; the allowed edge lengths can be an arbitrary subset of the positive integers. The periodic construction does not require local finiteness or bounded clique size. Theorem~\ref{main} also permits nontrivial vertex-group monodromy, unlike a plain graph-wreath product.
+
+\paragraph{Relation to earlier work.}
+Graph-wreath products were studied by Kropholler--Martino \cite{KM} in connection with finiteness conditions. Gandini--R\"uping \cite[Theorem~1 and Lemmas~2.6--2.9]{GR} establish ordinary graph-product permanence, including vertexwise free-product mapping tori and arbitrary permutation actions of $\Z$ on free products of identical groups (Lemma~2.8). The latter is the edgeless-graph special case of our cyclic theorem for identical vertex groups with untwisted transport. R\"uping's dissertation \cite[Lemma~8.16]{Rueping} uses HNN approximants for lamplighter groups with finite abelian lamps; Wegner \cite[Lemma~3.5]{Wegner} covers $\Z\wr\Z$. Br\"uck--Kielak--Wu \cite[Proposition~2.2 and Theorem~2.5]{BKW} supply the vertex-injective HNN argument and free-by-cyclic permanence; their Theorem~C proves the mapping-torus result for arbitrary automorphisms of finite-graph right-angled Artin groups, not just conjugating ones. The tree argument in Lemma~\ref{tree} is the general graph-of-groups version of the established HNN argument, using the full graph-of-abelian-groups theorem of \cite{GMR}. The distinguishing part of our literal-transport proof is the finite induced periodic completion, preserving nonedges and finite-orbit pair monodromy.
+
+For finite graphs, Corollary~\ref{static} applies to the exact product of pairs in \cite[Definition~3.4]{GP}. Their Proposition~7.7 is the singleton instance of Lemma~\ref{delete}. Their Theorem~7.14 assumes local FJ-admissibility and Theorem~7.34 lists sufficient pair restrictions (trivial subgroup, specified normal-pair conditions, free-factor pairs, or an acylindricity criterion). Corollary~\ref{fold} shows that FJ-admissibility as defined in that preprint is automatic for $H\leq A\in\C$, by folding to $A$ and using a free kernel. Alternatively Corollary~\ref{static} bypasses cyclic pair-deletion preimages altogether. This removes the extra pair restrictions in those sufficient conditions, without asserting that every individual group newly covered by the criterion was previously unknown to satisfy Farrell--Jones. The broader independent-set decomposition gives Theorem~\ref{conj}, using an invariant coloring to permit free-kernel inheritance even when retractions are equivariant only on the quotient level. Andrew--Guerch--Hughes \cite[Theorem~D]{AGH} establish a combination theorem for suspensions of finite free products of finitely generated groups under relative automorphisms, including a free factor of finite rank; that result overlaps the conjugating edgeless case and is not subsumed here.
+
+These comparisons identify exact overlaps, not priority. A targeted literature check did not locate the full periodic completion criterion for graph products of pairs or the invariant-coloring criterion in the form proved here. The work is presented as a collection of explicit consequences of established inheritance results, subject to independent mathematical review.
+
+\paragraph{Remaining gap.}
+The general Farrell--Jones conjecture for arbitrary groups and rings remains open in this work. Theorem~\ref{conj} handles arbitrary vertex-group conjugators subject to an invariant finite coloring, and includes finite graphs. For infinite graphs without such a coloring, the free-kernel decomposition may require infinitely many steps, and equivariant quotient maps onto smaller graph products do not by themselves express the mapping torus as a directed colimit of known groups. For automorphisms mixing vertex groups rather than transporting conjugacy classes, even the equivariance of coordinate quotients can fail. A direct next problem is to build vertex-injective finite models for such conjugating infinite-graph actions without a coloring assumption, or to control the associated kernels in a way that does not require a finite filtration. No claim is made that arbitrary groups admit the decompositions proved here, or that an arbitrary extension of two groups in $\C$ belongs to $\C$.
+
+\paragraph{AI disclosure.}
+This manuscript was developed and written with substantial generative AI assistance (ChatGPT), including literature search, formulation and proof development, and LaTeX preparation. The arguments and citations have been checked within that workflow; no independent human mathematical review or formal proof verification is claimed. The email addresses above are contacts only. No claim of general conjecture resolution or priority is made.
+
+\begin{thebibliography}{10}
+\bibitem{AGH} N. Andrew, Y. Guerch and S. Hughes, \emph{Automorphisms of relatively hyperbolic groups and the Farrell--Jones conjecture}, Math. Ann. \textbf{395} (2026), article 89. \href{https://doi.org/10.1007/s00208-026-03431-7}{doi:10.1007/s00208-026-03431-7}.
+\bibitem{BKW} B. Br\"uck, D. Kielak and X. Wu, \emph{The Farrell--Jones conjecture for normally poly-free groups}, Proc. Amer. Math. Soc. \textbf{149} (2021), 2349--2356. \href{https://arxiv.org/abs/1906.01360}{arXiv:1906.01360}; \href{https://doi.org/10.1090/proc/15357}{doi:10.1090/proc/15357}.
+\bibitem{GMR} G. Gandini, S. Meinert and H. R\"uping, \emph{The Farrell--Jones conjecture for fundamental groups of graphs of abelian groups}, Groups Geom. Dyn. \textbf{9} (2015), 783--792. \href{https://doi.org/10.4171/GGD/327}{doi:10.4171/GGD/327}.
+\bibitem{GR} G. Gandini and H. R\"uping, \emph{The Farrell--Jones conjecture for graph products}, Algebr. Geom. Topol. \textbf{13} (2013), 3651--3660. \href{https://doi.org/10.2140/agt.2013.13.3651}{doi:10.2140/agt.2013.13.3651}.
+\bibitem{GP} I. Gkeneralis and S. Prassidis, \emph{Combination theorems and the Farrell--Jones conjecture for graph products of pairs}, preprint (2 November 2026). \href{https://arxiv.org/abs/2611.03847}{arXiv:2611.03847v1}.
+\bibitem{KM} P. H. Kropholler and A. Martino, \emph{Graph-wreath products and finiteness conditions}, J. Pure Appl. Algebra \textbf{220} (2016), 422--434. \href{https://doi.org/10.1016/j.jpaa.2015.07.001}{doi:10.1016/j.jpaa.2015.07.001}.
+\bibitem{Lueck} W. L\"uck, \emph{Survey on the Farrell--Jones conjecture}, \href{https://arxiv.org/abs/2507.11337}{arXiv:2507.11337} (2025); Bull. Amer. Math. Soc. \textbf{63} (2026), 79--117. \href{https://doi.org/10.1090/bull/1876}{doi:10.1090/bull/1876}.
+\bibitem{Rueping} H. R\"uping, \emph{The Farrell--Jones conjecture for some general linear groups}, Ph.D. thesis, Universit\"at Bonn, 2013, Lemma 8.16. \href{https://bonndoc.ulb.uni-bonn.de/xmlui/handle/20.500.11811/5709}{Bonn repository}.
+\bibitem{Serre} J.-P. Serre, \emph{Trees}, translated by J. Stillwell, Springer, Berlin, 1980.
+\bibitem{Wegner} C. Wegner, \emph{The Farrell--Jones conjecture for virtually solvable groups}, J. Topol. \textbf{8} (2015), 975--1016. \href{https://arxiv.org/abs/1308.2432}{arXiv:1308.2432}; \href{https://doi.org/10.1112/jtopol/jtv026}{doi:10.1112/jtopol/jtv026}.
+\end{thebibliography}
+\end{document}
