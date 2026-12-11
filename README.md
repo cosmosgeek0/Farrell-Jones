@@ -1,5 +1,11 @@
 # Farrell–Jones
 
+## Finite-state inheritance and the limits of descent
+
+[Read the paper (PDF, 9 pages)](farrell-jones-finite-state-descent.pdf) · [LaTeX source](farrell-jones-finite-state-descent.tex)
+
+The paper gives a cyclic-extension test using eventually periodic sequences and derives an application to finite-range function groups. A rational K-theory obstruction explains why a proposed splitting on free covers fails.
+
 ## Orbit localization and transport of normal closures
 
 [Read the paper (PDF, 10 pages)](farrell-jones-orbit-localization.pdf) · [LaTeX source](farrell-jones-orbit-localization.tex)
