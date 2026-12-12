@@ -2,9 +2,9 @@
 
 ## Compact localization for acyclic covers
 
-[Read the paper (PDF, 41 pages)](farrell-jones-compact-controlled-descent.pdf) · [LaTeX source](farrell-jones-compact-controlled-descent.tex)
+[Read the paper (PDF, 59 pages)](farrell-jones-compact-controlled-descent.pdf) · [LaTeX source](farrell-jones-compact-controlled-descent.tex)
 
-The paper distinguishes acyclicity from compact localization, constructs locally perfect kernels and studies how controlled diagrams glue across faces. General cancellation of the boundary correction remains open.
+The paper studies acyclic covers, compact localization and excision. The extended argument separates individual coordinate defects from a mixed intersection that still carries the obstruction. A general cancellation argument remains open.
 
 ## Finite-state inheritance and the limits of descent
 
