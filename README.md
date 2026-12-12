@@ -1,5 +1,7 @@
 # Farrell–Jones
 
+**Virtually cyclic split covers and coherent compact localization.** This companion treats covers that split over every virtually cyclic subgroup. The new comparison distinguishes what cancels after assembly from what survives in the controlled category. The longer study below gives the propagation, bar resolution and mixed-face counterexamples. [Read the PDF (22 pages)](virtually-cyclic-split-covers.pdf) · [LaTeX](virtually-cyclic-split-covers.tex).
+
 ## Compact localization for acyclic covers
 
 [Read the paper (PDF, 59 pages)](farrell-jones-compact-controlled-descent.pdf) · [LaTeX source](farrell-jones-compact-controlled-descent.tex)
