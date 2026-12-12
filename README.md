@@ -1,5 +1,11 @@
 # Farrell–Jones
 
+## Compact localization for acyclic covers
+
+[Read the paper (PDF, 14 pages)](farrell-jones-compact-controlled-descent.pdf) · [LaTeX source](farrell-jones-compact-controlled-descent.tex)
+
+The paper distinguishes acyclicity from localization on compact objects and constructs covers with locally perfect kernels. The remaining question is controlled vanishing with the required duality and coefficients.
+
 ## Finite-state inheritance and the limits of descent
 
 [Read the paper (PDF, 9 pages)](farrell-jones-finite-state-descent.pdf) · [LaTeX source](farrell-jones-finite-state-descent.tex)
